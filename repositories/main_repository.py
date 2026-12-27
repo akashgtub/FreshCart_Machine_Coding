@@ -13,3 +13,13 @@ class Repositary:
         return self.product_code
     def add_batch(self,batch):
         self.batches[batch.batch_code]=batch
+    def get_products(self):
+        return self.products
+    def get_quantity(self,product_id):
+        total=0
+        for batch in self.batches:
+            if batch.product_code==product_id:
+                total+=batch.quantity_received
+        return total
+
+

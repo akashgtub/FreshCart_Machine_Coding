@@ -10,9 +10,6 @@ class ProductController:
         if section=="P":
             product=self.product_validation.validate(lst[0],lst[1],lst[2],lst[3],lst[4],lst[5],lst[6])
             self.repo.add_product(product)
-        else:
-            batch=self.stock_validation.validate(self.repo.generate_batch_id(),lst[0],lst[1],lst[2],lst[3])
-            self.repo.add_batch(batch)
 
 
 

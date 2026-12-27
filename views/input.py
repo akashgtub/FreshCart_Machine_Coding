@@ -1,7 +1,9 @@
 from controllers.product_controller import ProductController
 from models.product import Product
+from controllers.order_controller import OrderController
 class ProductView:
     def __init__(self):
+        self.order_controller=OrderController()
         self.control=ProductController()
     def display(self):
         product_code=input("Enter product code: ")
@@ -21,5 +23,20 @@ class BatchView:
         quantity_received=int(input("Enter quantity received: "))
         received_date=input("Enter received date: ")
         expiry_date=input("Enter expiry date: ")
+class OrderView:
+    def __init__(self):
+        print()
+        def display(self):
+            customer_name=input("Enter Name: ")
+            phone_number=input("Enter phone number: ")
+            email=input("Enter email: ")
+            customer_lst=[customer_name,phone_number,email]
+            self.order_controller.controll(customer_lst)
+            product_code=input("Enter product code for which product you want to order: ")
+            quantity=input("Enter quantity for that Product ")
+
+
+
+
 
 

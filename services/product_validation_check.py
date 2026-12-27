@@ -1,6 +1,6 @@
 from models.product import Product
 class ProductValidationCheck:
-    def validate(self,product_code,category,price,length,breadth,height):
+    def validate(self,product_code,product_name,category,price,length,breadth,height):
        try:
            if price<=0:
                raise ValueError("Enter a Valid Price")
@@ -15,6 +15,6 @@ class ProductValidationCheck:
                raise ValueError("Enter a Valid Height")
        except ValueError as e:
            print("Error: ",e)
-       return Product(product_code,category,price,length,breadth,height)
+       return Product(product_code,product_name,category,price,length,breadth,height)
 
 
