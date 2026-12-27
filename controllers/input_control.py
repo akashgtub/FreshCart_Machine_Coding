@@ -7,7 +7,6 @@ class InputControl:
     def input_controle(self,choice):
         if choice==1:
             self.prod_view.display()
-
         elif choice==2:
             self.batch_view.display()
 

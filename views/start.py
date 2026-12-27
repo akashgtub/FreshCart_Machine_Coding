@@ -17,7 +17,7 @@ class Start:
             if choice=="7":
                 print("Have A Nice Day By Akash T")
                 break
-            self.input_control.input_controle(choice)
+            self.input_control.input_controle(int(choice))
 
 
 

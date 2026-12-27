@@ -5,12 +5,13 @@ class ProductView:
         self.control=ProductController()
     def display(self):
         product_code=input("Enter product code: ")
+        product_name=input("Enter product name: ")
         category=input("Enter category: ")
         price=int(input("Enter price: "))
         length=int(input("Enter length: "))
         breadth=int(input("Enter breadth: "))
         height=int(input("Enter height: "))
-        lst=[product_code,category,price,length,breadth,height]
+        lst=[product_code,product_name,price,length,breadth,height]
         self.control.controll("P",lst)
 class BatchView:
     def __init__(self):
