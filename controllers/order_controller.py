@@ -6,12 +6,16 @@ class OrderController:
         self.display=ProductDisplay()
         self.validation=OrderValidation()
         self.service=Customer_Detail_Validation()
-
     def controll(self,lst):
         self.service.validate(lst)
         self.display.product_display
     def product_availability(self,lst):
         self.validation.quantity_validation(lst)
     def price_redirect(self,product_lst,quantity_lst):
-        pass
+        return self.validation.calculate_price(product_lst,quantity_lst)
+    def cancel_order_redirect(self,order_id):
+        self.validation.cancel_order(order_id)
+    def validate_cancel_order(self,order_id):
+        self.validation.check_availabe_order_id(order_id)
+
 

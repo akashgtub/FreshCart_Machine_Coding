@@ -8,3 +8,5 @@ class Batch:
         self.quantity_held = quantity_held
     def quantity_free(self):
         return self.quantity_received-self.quantity_held
+    def __str__(self):
+        return f"Batch_id: {self.batch_id}, Product_code: {self.product_code}, Expiry_Date: {self.expiry_date}, Quantity_received: {self.quantity_received}"

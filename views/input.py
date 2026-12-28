@@ -43,7 +43,19 @@ class OrderView:
                 self.order_controller.product_availability(lst)
                 product_lst.append(product_code)
                 quantity_lst.append(quantity)
-            self.order_controller.price_redirect(product_lst,quantity_lst)
+            price=self.order_controller.price_redirect(product_lst,quantity_lst)
+            print("Total Price: ",price)
+class CancelOrder:
+    def display(self):
+        while True:
+            order_id=print("Enter Order ID: ")
+            if self.order_controller.validate_order_id(order_id):
+                if self.order_controller.cancel_order(order_id):
+                    print("Order canceled")
+                    break
+
+
+
 
 
 

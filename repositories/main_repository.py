@@ -5,6 +5,14 @@ class Repositary:
         self.next_batch_id=1
         self.next_order_id=1
         self.orders={}
+    def get_allocation(self,order_id):
+        for order in self.orders:
+            if order.order_id==order_id:
+                return order.allocation
+            break
+        return None
+    def get_batch(self):
+        return batches
     def generate_batch_id(self):
         batch_id=self.next_batch_id
         self.next_batch_id+=1
@@ -13,6 +21,8 @@ class Repositary:
         order_id=self.next_order_id
         self.next_order_id+=1
         return order_id
+    def get_orders(self):
+        return self.orders
     def add_product(self,product):
         self.products[product.product_code]=product
     def get_product_code(self):

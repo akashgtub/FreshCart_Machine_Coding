@@ -27,6 +27,16 @@ class OrderValidation:
             self.repo.orders[next_order_id]=order
             price+=p
         return price
+    def check_availabe_order_id(self,order_id):
+        orders=self.repo.get_orders()
+        for order in orders:
+            if order.order_id==order_id:
+                return True
+        return False
+    def cancel_order(self,order_id):
+        allocation=self.repo.get_order_id(order_id)
+        self.repo.restore_stock(allocation)
+        return True
 
 
 
