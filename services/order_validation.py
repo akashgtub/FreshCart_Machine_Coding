@@ -1,7 +1,11 @@
 from repositories.main_repository import Repositary
+from services.calculate_discount import CalculateDiscount
+from models.order import Order
 class OrderValidation:
     def __init__(self):
         self.repo=Repositary()
+        self.discount=CalculateDiscount
+        self.order=Order()
     def validate(self,lst):
         product_lst=self.repo.get_product_code()
         if lst[0] not in product_lst:
@@ -15,8 +19,15 @@ class OrderValidation:
     def calculate_price(self,product_lst,quantity_lst):
         price=0.0
         for product_code,quantity in product_lst,quantity_lst:
-            pass
-        
+            amount=self.repo.get_amount(product_code)
+            p=(quantity*(amount(100-self.discount.calculate_discount(product_code)))/100)
+            allocation=self.repo.remove_stock(product_code,quantity)
+            next_order_id=self.repo.generate_order_id()
+            order=self.order(next_order_id,allocation)
+            self.repo.orders[next_order_id]=order
+            price+=p
+        return price
+
 
 
 
