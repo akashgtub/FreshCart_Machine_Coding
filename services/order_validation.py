@@ -9,4 +9,16 @@ class OrderValidation:
         if lst[1]>self.repo.get_quantity(lst[0]):
             q=self.repo.get_quantity(lst[0])
             raise ValueError(f"Not Much Quntity for this Product Available , Available: {q}")
+    def quantity_validation(self,lst):
+        if lst[1]>self.repo.get_quantity(lst[0]):
+            raise ValueError("Not Such much Available quantity for that Product")
+    def calculate_price(self,product_lst,quantity_lst):
+        price=0.0
+        for product_code,quantity in product_lst,quantity_lst:
+            pass
+        
+
+
+
+
 

@@ -32,8 +32,19 @@ class OrderView:
             email=input("Enter email: ")
             customer_lst=[customer_name,phone_number,email]
             self.order_controller.controll(customer_lst)
-            product_code=input("Enter product code for which product you want to order: ")
-            quantity=input("Enter quantity for that Product ")
+            product_lst=[]
+            quantity_lst=[]
+            while(True):
+                product_code=input("**if Shopping enough type Ak** OR Enter product code for which product you want to order: ")
+                if product_code=="Ak":
+                    break
+                quantity=input("Enter quantity for that Product ")
+                lst=[product_code,quantity]
+                self.order_controller.product_availability(lst)
+                product_lst.append(product_code)
+                quantity_lst.append(quantity)
+            self.order_controller.price_redirect(product_lst,quantity_lst)
+
 
 
 
