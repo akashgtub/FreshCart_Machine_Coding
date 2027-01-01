@@ -5,7 +5,9 @@ class StockController:
         self.repo=Repositary()
         self.c=StockValidationCheck()
     def controll(self,lst):
-        stock=self.c.validate(lst)
-        self.repo.add_batch(stock)
-
+        try:
+            stock=self.c.validate(lst[0],lst[1],lst[2],lst[3])
+            self.repo.add_batch(stock)
+        except ValueError as e:
+            print("Invalid Input: ",e)
 

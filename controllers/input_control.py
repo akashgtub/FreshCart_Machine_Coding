@@ -3,6 +3,7 @@ from views.input import BatchView
 from views.input import OrderView
 from views.input import CancelOrder
 from views.stock_report import StockReport
+from views.package_view import PackageView
 class InputControl:
     def __init__(self):
         self.prod_view= ProductView()
@@ -10,6 +11,7 @@ class InputControl:
         self.order_view= OrderView()
         self.stock_report= StockReport()
         self.cancel=CancelOrder()
+        self.package_view=PackageView()
     def input_controle(self,choice):
         if choice==1:
             self.prod_view.display()
@@ -18,11 +20,14 @@ class InputControl:
         elif choice==3:
             self.order_view.display()
         elif choice==4:
-            pass
+            self.package_view.package_view()
         elif choice==5:
             self.cancel.display()
         elif choice==6:
             self.stock_report.display()
+        else:
+            return
+
 
 
 

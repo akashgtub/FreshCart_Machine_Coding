@@ -4,5 +4,5 @@ class StockReport:
         self.repo=Repositary()
     def display(self):
         batches=self.repo.get_batch()
-        for batch in batches:
+        for batch in batches.values():
             print(batch)
